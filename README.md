@@ -1,140 +1,129 @@
 # ESI---EXP-06
 
- # INTERFACING LED AND PWM, WITH LPC1768 ARM PROCESSOR. 
- 
- 
-  # AIM:     
-     To write an embedded c program to interface LED and PWM with ARM processor          LPC1768 
- 
- 
-  # COMPONENTS REQUIRED: 
-  ##  HARDWARE: 
-  ARM LPC1768 
-  LED 
-  ## SOFTWARE: 
-  KEIL MICRO VISION 4.0 IDE 
- 
- 
-  # PROCEDURE: 
- 
- 
- 
- 
-  ⮚        Open the Keil software and select the New uvision project from Project Menu as shown below. 
-  ⮚        Browse to your project folder and provide the project name and click on save. 
- 
- 
-  ⮚        Once the project is saved a new pop up “Select Device for Target” opens, Select the controller (NXP: LPC1768) from NXP (founded by philips) and click on OK. 
-  ⮚        Select the controller (NXP: LPC1768) and click on OK. 
- 
- 
-  ⮚        As LPC1768 needs the startup code, click on Yes option to include the LPC17xx Startup file. 
- 
- 
-  ⮚        Create a new file by file → new to write the program. 
- 
- 
-  ⮚        Type the code. 
- 
- 
-  ⮚        After typing the code save the file as main.c eg. (abc.c). 
- 
- 
-  ⮚        Right click target and Add the suitable files to source group1 and header for the project. 
- 
- 
-  ⮚        Add the main.c along with system_LPC17xx.c. 
- 
- 
-  ⮚        Build the project and fix the compiler errors/warnings if any. 
- 
- 
-  ⮚        Code is compiled with no errors. The .bin file is still not generated. 
- 
- 
-  ⮚        Right Click on Target Options to select the option for generating .bin file. 
- 
- 
-  ⮚        Set IROM1 start address as 0x2000. Bootloader will be stored from 0x0000-0x2000 so application should start from 0x2000 
-  ⮚        Write        the        command        to        generate        the .bin file        from 
-  .axf file 
-  Command: fromelf --bin projectname.axf --output filename.bin 
-  ⮚        in c/c++ → include paths → desktop (00-libfiles). 
-  ⮚        .Bin file is generated after a rebuild. 
-  ⮚        Check the project folder for the generated .Bin file. ADD FILES: 
- 
- 
-  # ADD FILES: 
-  Target1: 
-  Source group1: 
-  Startuplpc17xx.s, delay.c , gpio.c , pwm.c , sysytemlpc17xx.c, main.c 
-  Header: 
-   delay.h, gpio.h, pwm.h, stdulils.h 
- 
- 
-  # PIN DIAGRAM : 
- <img width="619" height="369" alt="518749996-1edfbfc1-a3c4-4bbf-acdb-8f8a5115c04b" src="https://github.com/user-attachments/assets/cb640309-3069-4d19-9e04-9cf90099747a" /> 
- 
- 
- 
- 
-  # CIRCUIT DIAGRAM: 
- 
- 
-   
-  <img width="1071" height="542" alt="518750076-755b6c68-0a13-442f-8f5d-cfbd42db7b9c" src="https://github.com/user-attachments/assets/b487df3f-48e5-461f-adfa-ff33230d2424" /> 
-  
-  # PROGRAM: 
- 
- 
- #include <lpc17xx.h> 
- #include "pwm.h" 
- #include "delay.h" 
-  
- #define CYCLE_TIME 255 
-  
- /* start the main program */ 
- int main()  
- { 
-     int dutyCycle; 
-     SystemInit();             /* Clock and PLL configuration */  
-     PWM_Init(CYCLE_TIME);     /* Initialize the PWM module and the Cycle time(Ton+Toff) is set to 255(similar to arduino)*/ 
-     PWM_Start(PWM_2|PWM_3|PWM_4|PWM_5); /* Enable PWM output on PWM_1-PWM_4 (P2_0 - P2_3) */ 
-  
-     while(1) 
-     { 
-  
-         for(dutyCycle=0;dutyCycle<CYCLE_TIME;dutyCycle++) /* Increase the Brightness of the Leds */ 
-         { 
-             PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1 
-             PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2 
-             PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3 
-             PWM_SetDutyCycle(PWM_5,dutyCycle);  //P2_4 
-             DELAY_ms(1000); 
-         } 
-  
-         for(dutyCycle=CYCLE_TIME;dutyCycle>0;dutyCycle--) /* Decrease the Brightness of the Leds */ 
-         { 
-             PWM_SetDutyCycle(PWM_1,dutyCycle);  //P2_0 
-             PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1 
-             PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2 
-             PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3 
-             DELAY_ms(1000 
-                          
-                          
-                          
-                         ); 
-         } 
-     }                               
- } 
- 
- 
- 
- 
-  # Output: 
- <img width="756" height="519" alt="518750264-9c819841-f1a9-4b84-a5d1-05d63f32610c" src="https://github.com/user-attachments/assets/5ba8ab48-1003-4e3b-af59-5db7c8bb46f6" /> 
- 
- # RESULT: 
- 
- Thus, the experiment has been completed successfully.
- 
+# EXP 06 – IMPLEMENTATION OF AN OBSTACLE DETECTION SYSTEM USING AN ULTRASONIC SENSOR
+
+**Name:** SIVACHARAN S
+**Register Number:** 212225060267
+
+## AIM
+To design a distance measurement and obstacle detection system using the HC-SR04 ultrasonic sensor interfaced with an Arduino board, and to display the measured distance.
+
+## HARDWARE / SOFTWARE TOOLS REQUIRED
+1. Arduino UNO R4 (with built-in LED matrix)
+2. HC-SR04 ultrasonic distance sensor
+3. Jumper wires
+4. USB cable
+5. Arduino IDE
+
+## THEORY
+The HC-SR04 ultrasonic sensor measures distance without contact using echo-ranging. It sends out an ultrasonic pulse and waits for the reflection from an object. The time taken for the echo to return is proportional to the distance of the object.
+
+The sensor has two signal pins: **Trig** and **Echo**. A 10 µs HIGH pulse on Trig makes the sensor send a burst of ultrasound, and the Echo pin stays HIGH for as long as the sound takes to travel to the object and back. The Arduino measures this time with `pulseIn()`.
+
+The speed of sound in air is about 343 m/s, or 0.0343 cm/µs. Because the sound travels to the object and back, the time is divided by 2:
+
+**Distance (cm) = (Duration × 0.0343) / 2**
+
+The measured distance is printed on the Serial Monitor and shown as a two-digit number on the Arduino's LED matrix. This setup is used in robotics, parking sensors and obstacle detection systems.
+
+## CIRCUIT CONNECTIONS
+| HC-SR04 Pin | Arduino Pin |
+| ----------- | ----------- |
+| VCC         | 5V          |
+| GND         | GND         |
+| Trig        | D9          |
+| Echo        | D10         |
+
+## PROCEDURE
+1. Place the Arduino and the HC-SR04 sensor on the bench.
+2. Connect VCC to 5V, GND to GND, Trig to D9 and Echo to D10.
+3. Connect the Arduino to the computer and open the Arduino IDE.
+4. Select the correct board and COM port.
+5. Type the program and upload it.
+6. Open the Serial Monitor at 9600 baud.
+7. Move an object in front of the sensor and observe the distance on the Serial Monitor and LED matrix.
+8. Check that the reading changes correctly as the object moves closer or farther.
+
+## PROGRAM
+```cpp
+#include "ArduinoGraphics.h"
+#include "Arduino_LED_Matrix.h"
+
+ArduinoLEDMatrix matrix;
+
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+
+// 3x5 font for digits
+const byte digits[10][5] = {
+  {0b111,0b101,0b101,0b101,0b111}, //0
+  {0b010,0b110,0b010,0b010,0b111}, //1
+  {0b111,0b001,0b111,0b100,0b111}, //2
+  {0b111,0b001,0b111,0b001,0b111}, //3
+  {0b101,0b101,0b111,0b001,0b001}, //4
+  {0b111,0b100,0b111,0b001,0b111}, //5
+  {0b111,0b100,0b111,0b101,0b111}, //6
+  {0b111,0b001,0b010,0b100,0b100}, //7
+  {0b111,0b101,0b111,0b101,0b111}, //8
+  {0b111,0b101,0b111,0b001,0b111}  //9
+};
+
+void drawDigit(int digit, int x, int y)
+{
+  for (int row = 0; row < 5; row++)
+  {
+    for (int col = 0; col < 3; col++)
+    {
+      if (digits[digit][row] & (1 << (2 - col)))
+        matrix.point(x + col, y + row);
+    }
+  }
+}
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+
+  matrix.begin();
+}
+
+void loop() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH);
+  float distance = duration * 0.0343 / 2.0;
+
+  int d = (int)(distance + 0.5);
+  if (d > 99) d = 99;
+  if (d < 0) d = 0;
+
+  Serial.print("Distance: ");
+  Serial.print(d);
+  Serial.println(" cm");
+
+  int tens = d / 10;
+  int ones = d % 10;
+
+  matrix.beginDraw();
+  matrix.clear();
+  matrix.stroke(0xFFFFFFFF);
+  drawDigit(tens, 1, 1);   // left digit
+  drawDigit(ones, 7, 1);   // right digit
+  matrix.endDraw();
+
+  delay(100);
+}
+```
+
+## OUTPUT
+<img width="849" height="578" alt="Output" src="https://github.com/user-attachments/assets/3545ba33-7756-4bfe-a672-908af04a3542" />
+
+## RESULT
+The distance between the HC-SR04 ultrasonic sensor and the obstacle was measured successfully and displayed in centimetres on the Serial Monitor and the LED matrix.
